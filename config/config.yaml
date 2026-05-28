@@ -1,0 +1,59 @@
+# Neoantigen Prediction Pipeline Configuration
+
+# Project Metadata
+project_name: "neoantigen_prediction_v1"
+output_directory: "./results"
+
+# Input Data
+# Mode can be 'sra' or 'fastq'
+input_mode: "sra"
+samples:
+  - sample_id: "SRR_EXAMPLE_01"
+    # if input_mode is 'fastq', provide paths:
+    # r1: "/path/to/sample_R1.fastq.gz"
+    # r2: "/path/to/sample_R2.fastq.gz"
+
+# Comparison Groups (Optional)
+# If defined, the pipeline will run rMATS on these groups.
+# If omitted, it runs in single-sample detection mode.
+comparisons:
+  # - name: "Tumor_vs_Normal"
+  #   group1: ["SRR_TUMOR_1", "SRR_TUMOR_2"]
+  #   group2: ["SRR_NORMAL_1", "SRR_NORMAL_2"]
+
+# Reference Genome & Annotations
+references:
+  genome_index: "/data/references/grch38/genome_index" # Path to HISAT2 index base
+  fasta: "/data/references/grch38/genome.fa"
+  gtf: "/data/references/grch38/annotation.gtf"
+  # Required for Frame Correction: Path to Reference Proteome (FASTA)
+  # Gene IDs/Symbols in headers should match those in the GTF/rMATS output.
+  proteome: "/data/references/grch38/proteome.fa" 
+
+# Tool Configuration
+tools:
+  hisat2:
+    threads: 8
+    dta: true # Required for StringTie
+  stringtie:
+    threads: 8
+  rmats:
+    threads: 8
+    read_length: 100 # Adjust based on data
+    analysis_type: "U" # U for unpaired (single sample), P for paired groups
+  min_expression_tpm: 1.0
+
+# Peptide Generation & Prediction
+peptide:
+  lengths: [9, 10, 11] # Peptide lengths to generate
+
+prediction:
+  hla_alleles: ["HLA-A02:01", "HLA-B07:02"] # List of alleles to predict for
+  netmhcpan_path: "/usr/local/bin/netMHCpan"
+  mhcflurry_enabled: true
+  
+# Filtering Thresholds
+filters:
+  fdr_threshold: 0.05
+  delta_psi_threshold: 0.1
+  binding_affinity_rank: 2.0 # % Rank 

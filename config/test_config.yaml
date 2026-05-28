@@ -1,0 +1,46 @@
+# Neoantigen Prediction Pipeline Configuration (Test Mode)
+
+project_name: "test_pipeline"
+output_directory: "./test_results"
+
+input_mode: "fastq"
+samples:
+  - sample_id: "test_sample_A"
+    r1: "/app/data/test_samples/sample_A_R1.fastq.gz"
+    r2: "/app/data/test_samples/sample_A_R2.fastq.gz"
+
+comparisons:
+  - name: "DummyTest"
+    group1: ["test_sample_A"]
+    group2: []
+
+references:
+  genome_index: "/app/data/test_ref/genome_index"
+  fasta: "/app/data/test_ref/test_genome.fa"
+  gtf: "/app/data/test_ref/test_annotation.gtf"
+  proteome: "/app/data/test_ref/test_proteome.fa" 
+
+tools:
+  hisat2:
+    threads: 2
+    dta: true
+  stringtie:
+    threads: 2
+  rmats:
+    threads: 2
+    read_length: 150
+    analysis_type: "U"
+  min_expression_tpm: 0.0 # lowered for test
+
+peptide:
+  lengths: [9, 10]
+
+prediction:
+  hla_alleles: ["HLA-A02:01"]
+  netmhcpan_path: "echo" # Dummy command so it doesn't fail if not installed
+  mhcflurry_enabled: true
+  
+filters:
+  fdr_threshold: 1.0 # bypass filter
+  delta_psi_threshold: 0.0 # bypass filter
+  binding_affinity_rank: 100.0

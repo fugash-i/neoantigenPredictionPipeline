@@ -1,0 +1,9 @@
+pandas>=1.3.0
+numpy>=1.21.0
+biopython>=1.79
+pysam>=0.19.0
+pyyaml>=6.0
+requests
+mhcflurry>=2.0.0
+tensorflow-cpu>=2.4.0
+setuptools<70.0.0

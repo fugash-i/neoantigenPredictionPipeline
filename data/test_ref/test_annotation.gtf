@@ -1,0 +1,9 @@
+##description: test GTF
+chr1_test	test	gene	1000	5000	.	+	.	gene_id "GENE1"; gene_name "TEST_GENE";
+chr1_test	test	transcript	1000	5000	.	+	.	gene_id "GENE1"; transcript_id "TX1"; gene_name "TEST_GENE";
+chr1_test	test	exon	1000	1500	.	+	.	gene_id "GENE1"; transcript_id "TX1"; exon_number "1";
+chr1_test	test	exon	4000	5000	.	+	.	gene_id "GENE1"; transcript_id "TX1"; exon_number "2";
+chr1_test	test	CDS	1100	1500	.	+	0	gene_id "GENE1"; transcript_id "TX1"; exon_number "1";
+chr1_test	test	CDS	4000	4900	.	+	1	gene_id "GENE1"; transcript_id "TX1"; exon_number "2";
+chr1_test	test	start_codon	1100	1102	.	+	0	gene_id "GENE1"; transcript_id "TX1"; exon_number "1";
+chr1_test	test	stop_codon	4901	4903	.	+	0	gene_id "GENE1"; transcript_id "TX1"; exon_number "2";
